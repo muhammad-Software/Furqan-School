@@ -1,0 +1,10 @@
+{
+  "watch": ["server.js", "db.js", "schema.sql"],
+  "ignore": ["public/**", "node_modules/**", ".env", ".git/**"],
+  "ext": "js,json,sql",
+  "delay": 500,
+  "legacyWatch": false,
+  "env": {
+    "NODE_ENV": "development"
+  }
+}

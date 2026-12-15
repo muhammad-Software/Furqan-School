@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#047857">
+<link rel="icon" type="image/png" href="/assets/quran-school-emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:["Noto Sans Arabic","Tahoma","sans-serif"]}}}}</script>
+<link rel="stylesheet" href="/css/app.css">
+<title>بەڕێوەبەر — قوتابخانەی قورئان</title></head>
+<body class="pb-12">
+  <header class="app-header sticky top-0 z-30 text-white">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+      <div class="flex items-center gap-2">
+        <img src="/assets/quran-school-emblem.png" alt="" class="h-10 w-10 rounded-lg object-contain">
+        <h1 class="text-lg font-bold">پانێڵی بەڕێوەبەر</h1>
+      </div>
+      <button onclick="logout()" class="rounded-xl bg-white/15 px-4 py-2 text-sm font-semibold active:bg-white/25">دەرچوون</button>
+    </div>
+  </header>
+
+  <nav id="tabs" class="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 pt-4">
+    <button data-tab="overview">ئامار و ئاگادارکردنەوە</button>
+    <button data-tab="logs">تۆماری ڕۆژانە</button>
+    <button data-tab="students">خوێندکاران</button>
+    <button data-tab="teachers">مامۆستاکان</button>
+  </nav>
+
+  <main class="admin-main">
+    <!-- Overview -->
+    <section id="tab-overview" class="hidden space-y-4">
+      <p id="ovDate" class="text-sm text-slate-500"></p>
+      <div id="stats" class="grid grid-cols-2 gap-3 md:grid-cols-4"></div>
+      <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+        <h2 class="mb-3 text-base font-bold text-emerald-900">ئاگادارکردنەوەی غیابی زۆر</h2>
+        <p class="mb-3 text-xs text-slate-500">٢ غیابی ڕیزبەند یان ٣+ غیاب لە ٧ ڕۆژی ڕابردوو</p>
+        <div id="alerts" class="space-y-2"></div>
+      </div>
+      <div class="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
+        <h2 class="mb-3 text-base font-bold text-emerald-900">داخستنی تۆماری ڕۆژ</h2>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <div class="sm:w-56">
+            <label class="mb-1 block text-sm" for="finDate">بەروار</label>
+            <input id="finDate" type="date" class="w-full rounded-xl border border-stone-300 px-3 py-3 text-base">
+          </div>
+          <button id="finBtn" class="rounded-xl bg-emerald-700 px-5 py-3 text-base font-semibold text-white active:bg-emerald-800 disabled:opacity-60">داخستنی تۆماری ئەمڕۆ (غایبکردنی نەهاتووەکان)</button>
+        </div>
+        <p class="mt-2 text-xs text-slate-500">خۆکارانە ڕۆژانە کاتژمێر ٩ی ئێوارە (بەغدا) ئەنجام دەدرێت. تۆماری ئامادە و مۆڵەت ناگۆڕدرێت.</p>
+      </div>
+    </section>
+
+    <!-- Logs -->
+    <section id="tab-logs" class="hidden space-y-3">
+      <div class="grid gap-2 rounded-2xl border border-stone-200 bg-white p-3 shadow-sm sm:grid-cols-3">
+        <input id="logDate" type="date" class="rounded-xl border border-stone-300 px-3 py-3 text-base">
+        <select id="logTeacher" class="rounded-xl border border-stone-300 bg-white px-3 py-3 text-base"></select>
+        <input id="logQ" type="search" placeholder="گەڕان بە ناوی خوێندکار..." class="rounded-xl border border-stone-300 px-3 py-3 text-base">
+      </div>
+      <div id="logList" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+
+    <!-- Students -->
+    <section id="tab-students" class="hidden space-y-3">
+      <div class="flex gap-2">
+        <input id="stQ" type="search" placeholder="گەڕان بە ناوی خوێندکار..." class="flex-1 rounded-xl border border-stone-300 bg-white px-3 py-3 text-base">
+        <button id="stAdd" class="rounded-xl bg-emerald-700 px-4 py-3 text-sm font-semibold text-white active:bg-emerald-800">+ خوێندکار</button>
+      </div>
+      <div id="stList" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+
+    <!-- Teachers -->
+    <section id="tab-teachers" class="hidden space-y-3">
+      <div class="flex justify-end">
+        <button id="tcAdd" class="rounded-xl bg-emerald-700 px-4 py-3 text-sm font-semibold text-white active:bg-emerald-800">+ مامۆستا</button>
+      </div>
+      <div id="tcList" class="grid gap-3 md:grid-cols-2"></div>
+    </section>
+  </main>
+
+  <!-- Generic modal -->
+  <div id="modal" class="fixed inset-0 z-40 hidden items-end justify-center bg-black/40 sm:items-center">
+    <div class="max-h-[92vh] w-full overflow-auto rounded-t-3xl bg-[#faf7f0] p-5 pb-8 shadow-2xl sm:max-w-md sm:rounded-3xl">
+      <div class="mb-3 flex items-center justify-between">
+        <h2 id="mTitle" class="text-lg font-bold text-emerald-900"></h2>
+        <button onclick="closeModal()" class="rounded-full bg-stone-200 px-3 py-1 text-sm">داخستن</button>
+      </div>
+      <div id="mBody"></div>
+    </div>
+  </div>
+
+  <!-- History sheet -->
+  <div id="historySheet" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/40 sm:items-center">
+    <div class="max-h-[88vh] w-full overflow-auto rounded-t-3xl bg-[#faf7f0] p-4 pb-8 shadow-2xl sm:max-w-lg sm:rounded-3xl">
+      <div class="mb-3 flex items-center justify-between">
+        <h2 class="text-lg font-bold text-emerald-900">مێژووی <span id="historyTitle"></span></h2>
+        <button onclick="closeHistory()" class="rounded-full bg-stone-200 px-3 py-1 text-sm">داخستن</button>
+      </div>
+      <div id="historyBody" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

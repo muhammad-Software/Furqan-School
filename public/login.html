@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#047857">
+<link rel="icon" type="image/png" href="/assets/quran-school-emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:["Noto Sans Arabic","Tahoma","sans-serif"]}}}}</script>
+<link rel="stylesheet" href="/css/app.css">
+<title>چوونە ژوورەوە — قوتابخانەی قورئان</title></head>
+<body class="login-page">
+  <main class="w-full max-w-sm">
+    <div class="login-brand mb-6 text-center">
+      <img src="/assets/quran-school-emblem.png" alt="لۆگۆی قوتابخانەی قورئان" class="mx-auto mb-3 h-24 w-24 rounded-2xl object-contain shadow-lg">
+      <h1 class="text-xl font-bold text-emerald-900">قوتابخانەی قورئانی پیرۆز</h1>
+      <p class="mt-1 text-sm text-slate-500">سیستەمی ئامادەبوون و تێبینی ڕۆژانە</p>
+    </div>
+    <form id="f" class="login-card space-y-4">
+      <div>
+        <label class="mb-1 block text-sm font-medium" for="u">ناوی بەکارهێنەر</label>
+        <input id="u" autocomplete="username" autocapitalize="none" required dir="ltr" class="w-full rounded-xl border border-stone-300 px-3 py-3 text-left text-base focus:outline-none focus:ring-2 focus:ring-emerald-500">
+      </div>
+      <div>
+        <label class="mb-1 block text-sm font-medium" for="p">وشەی نهێنی</label>
+        <input id="p" type="password" autocomplete="current-password" required dir="ltr" class="w-full rounded-xl border border-stone-300 px-3 py-3 text-left text-base focus:outline-none focus:ring-2 focus:ring-emerald-500">
+      </div>
+      <p id="err" class="hidden rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-700"></p>
+      <button id="b" class="w-full rounded-xl bg-emerald-700 py-3 text-base font-semibold text-white active:bg-emerald-800 disabled:opacity-60">چوونە ژوورەوە</button>
+    </form>
+  </main>
+  <script src="/js/common.js"></script>
+  <script>
+    const go = (r) => (location.href = r === 'admin' ? '/admin.html' : '/teacher.html');
+    api('/api/me').then((d) => go(d.user.role)).catch(() => {});
+    $('#f').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const b = $('#b'), err = $('#err');
+      b.disabled = true; err.classList.add('hidden');
+      try {
+        const d = await api('/api/login', { method: 'POST', body: { username: $('#u').value, password: $('#p').value } });
+        go(d.role);
+      } catch (ex) { err.textContent = ex.message; err.classList.remove('hidden'); b.disabled = false; }
+    });
+  </script>
+</body>
+</html>

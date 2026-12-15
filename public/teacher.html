@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#047857">
+<link rel="icon" type="image/png" href="/assets/quran-school-emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:["Noto Sans Arabic","Tahoma","sans-serif"]}}}}</script>
+<link rel="stylesheet" href="/css/app.css">
+<title>مامۆستا — ئامادەبوونی ڕۆژانە</title></head>
+<body class="pb-10">
+  <header class="app-header sticky top-0 z-30 text-white">
+    <div class="mx-auto max-w-2xl px-4 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex min-w-0 items-center gap-2">
+          <img src="/assets/quran-school-emblem.png" alt="" class="h-10 w-10 shrink-0 rounded-lg object-contain">
+          <div class="min-w-0">
+            <p id="date" class="truncate text-sm text-emerald-100">...</p>
+            <p id="counter" class="text-lg font-bold">ئامادەبوو: 0 / 0</p>
+          </div>
+        </div>
+        <button onclick="logout()" class="shrink-0 rounded-xl bg-white/15 px-4 py-2 text-sm font-semibold active:bg-white/25">دەرچوون</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="teacher-main space-y-3">
+    <input id="search" type="search" placeholder="گەڕان بە ناوی خوێندکار..." class="w-full rounded-2xl border border-stone-300 bg-white px-4 py-3 text-base shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+    <div id="pills" class="flex gap-2 overflow-x-auto pb-1">
+      <button data-f="all" class="pill">هەمووان</button>
+      <button data-f="present" class="pill">ئامادەبووانی ئەمڕۆ</button>
+      <button data-f="pending" class="pill">تۆمارنەکراو</button>
+    </div>
+    <div id="list" class="space-y-3"></div>
+  </div>
+
+  <!-- Note sheet -->
+  <div id="noteSheet" class="fixed inset-0 z-40 hidden items-end bg-black/40" style="display:none">
+    <div class="max-h-[90vh] w-full overflow-auto rounded-t-3xl bg-cream bg-[#faf7f0] p-4 pb-8 shadow-2xl">
+      <div class="mx-auto max-w-2xl space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 id="noteTitle" class="text-lg font-bold text-emerald-900"></h2>
+          <button onclick="closeNote()" class="rounded-full bg-stone-200 px-3 py-1 text-sm">داخستن</button>
+        </div>
+        <div id="noteExisting" class="hidden whitespace-pre-line rounded-2xl bg-stone-100 p-3 text-sm leading-7 text-slate-700"></div>
+        <div id="chips" class="flex flex-wrap gap-2"></div>
+        <textarea id="noteText" rows="5" placeholder="سورەت / ئایەت / لاپەڕە / تێبینی..." class="w-full rounded-2xl border border-stone-300 bg-white p-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        <button id="noteSave" class="w-full rounded-2xl bg-emerald-700 py-3 text-base font-semibold text-white active:bg-emerald-800 disabled:opacity-60">خەزنکردنی تێبینی</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History sheet -->
+  <div id="historySheet" class="fixed inset-0 z-40 hidden items-end bg-black/40">
+    <div class="max-h-[88vh] w-full overflow-auto rounded-t-3xl bg-[#faf7f0] p-4 pb-8 shadow-2xl">
+      <div class="mx-auto max-w-2xl">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-lg font-bold text-emerald-900">مێژووی <span id="historyTitle"></span></h2>
+          <button onclick="closeHistory()" class="rounded-full bg-stone-200 px-3 py-1 text-sm">داخستن</button>
+        </div>
+        <div id="historyBody" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/teacher.js"></script>
+</body>
+</html>
